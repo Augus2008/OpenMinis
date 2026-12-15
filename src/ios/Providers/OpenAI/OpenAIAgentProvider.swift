@@ -657,8 +657,10 @@ final class OpenAIAgentProvider: AgentProvider {
             // to "low" when the user has thinking off.
             body["reasoning"] = ["effort": "low", "summary": "auto"]
             reasoningRequested = true
-        } else if model.supportsReasoning ?? false,
-                  let offEffort = Self.explicitOffEffort(for: provider, model: model, level: thinkingLevel) {
+        } else if model.supportsReasoning ?? LLMModel.isNewGPT6Model(model.id),
+                  let rawOff = Self.explicitOffEffort(for: provider, model: model, level: thinkingLevel) {
+            // [LOCAL-gpt6-new] No-op except for the new GPT-6 ids.
+            let offEffort = Self.offEffort(rawOff, modelId: model.id, declared: model.reasoningEffortValues)
             // [T-thinking-off-explicit] Thinking OFF on a reasoning-capable
             // model: send the explicit off tier instead of omitting the
             // `reasoning` key — omission lets the vendor default kick in.
@@ -1279,6 +1281,27 @@ final class OpenAIAgentProvider: AgentProvider {
     ///     this fix in the first place).
     /// Everyone else keeps field omission = the vendor's own default, which
     /// is exactly the pre-fix behavior.
+    // BEGIN GPT6NewOffEffort
+    /// [LOCAL-gpt6-new] The new GPT-6 ids whose API refuses `reasoning effort:
+    /// "none"`: 6.2 Sol states it on its model page, 6.2 / 6.3 Astra list only
+    /// low...max. 6.1 Terra lists none, so it is not here.
+    static func rejectsNoneEffort(_ modelId: String) -> Bool {
+        guard LLMModel.isNewGPT6Model(modelId) else { return false }
+        return !modelId.lowercased().replacingOccurrences(of: ".", with: "-").contains("gpt-6-1-terra")
+    }
+
+    /// [LOCAL-gpt6-new] The OFF tier to send: for those ids "none" becomes the
+    /// lowest declared tier above it (or "low"). Unchanged for every other id.
+    static func offEffort(_ effort: String, modelId: String, declared: [String]?) -> String {
+        guard effort == "none", rejectsNoneEffort(modelId) else { return effort }
+        let ladder = ["minimal", "low", "medium", "high", "xhigh", "max"]
+        let lowest = (declared ?? [])
+            .compactMap { v in ladder.firstIndex(of: v.lowercased()).map { ($0, v) } }
+            .min { $0.0 < $1.0 }
+        return lowest?.1 ?? "low"
+    }
+    // END GPT6NewOffEffort
+
     static func explicitOffEffort(for provider: OpenAIProvider, model: LLMModel, level: ThinkingLevel) -> String? {
         guard !level.isEnabled else { return nil }
         if provider.customBaseURL == nil && !provider.isAzure { return "none" }
@@ -1296,7 +1319,9 @@ final class OpenAIAgentProvider: AgentProvider {
     /// low/medium/high for reasoning_effort and reject "xhigh" outright
     /// (MiMo-2.5/Pro → 400 literal_error; Agnes → 422 unknown variant).
     static func reasoningEffort(for model: LLMModel, level: ThinkingLevel = .medium) -> String? {
-        guard model.supportsReasoning ?? false else { return nil }
+        // [LOCAL-gpt6-new] A new GPT-6 id found by /v1/models carries no
+        // catalogue data (supportsReasoning nil); it still reasons.
+        guard model.supportsReasoning ?? LLMModel.isNewGPT6Model(model.id) else { return nil }
         return switch level {
         case .off: nil
         case .low: "low"

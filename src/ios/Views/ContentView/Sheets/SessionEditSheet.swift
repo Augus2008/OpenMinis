@@ -23,6 +23,11 @@ struct SessionEditSheet: View {
 
     private static let categories: [(key: String, label: String, icon: String, color: Color)] = [
         ("code",         "Code",         "terminal.fill",               .orange),
+        ("bug",          "Bug",          "ladybug.fill", .red),
+        ("review",       "Review",       "checkmark.seal.fill", .green),
+        ("devops",       "DevOps",       "server.rack", .teal),
+        ("device",       "Device",       "iphone", .cyan),
+        ("agent",        "Agent",        "point.3.filled.connected.trianglepath.dotted", .indigo),
         ("writing",      "Writing",      "doc.text.fill",               .blue),
         ("research",     "Research",     "globe.americas.fill",         .teal),
         ("analysis",     "Analysis",     "chart.pie.fill",              .indigo),
@@ -47,7 +52,7 @@ struct SessionEditSheet: View {
                     TextField("Session title", text: $editTitle)
                 }
 
-                Section("Category") {
+                Section("All Icons") {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 12)], spacing: 12) {
                         ForEach(Self.categories, id: \.key) { cat in
                             Button {

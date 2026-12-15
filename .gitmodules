@@ -1,6 +1,6 @@
 [submodule "deps/ish"]
 	path = deps/ish
-	url = https://github.com/OpenMinis/ish-arm64.git
+	url = https://github.com/Augus2008/ish-arm64.git
 	branch = master
 [submodule "deps/proot"]
 	path = deps/proot

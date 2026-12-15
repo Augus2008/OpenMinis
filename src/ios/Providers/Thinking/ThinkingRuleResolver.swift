@@ -537,7 +537,10 @@ enum ThinkingRuleResolver {
             guard let tiers = declaredTiers, !tiers.isEmpty else { return false }
             return tiers.isDisjoint(with: ["none", "off", "minimal", "disabled"])
         }()
-        let offEffort = (strictEffortEnum || offTierNotDeclared) ? nil : ctx.offEffort
+        // [LOCAL-gpt6-new] GPT-6.2 / 6.3 refuse "none"; snap it to their lowest
+        // tier. A no-op for every other id.
+        let offEffort = ((strictEffortEnum || offTierNotDeclared) ? nil : ctx.offEffort)
+            .map { OpenAIAgentProvider.offEffort($0, modelId: lid, declared: ctx.declaredEffortValues) }
 
         // [T-thinking-vision-diag] Record G1/G2 attribution. Both only matter when an off
         // tier was actually on the table, so an enabled level (or a nil ctx.offEffort)

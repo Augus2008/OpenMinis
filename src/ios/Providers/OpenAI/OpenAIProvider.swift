@@ -101,7 +101,13 @@ final class OpenAIProvider: LLMProvider {
     // One constant on purpose: discovery (OpenAIModelsAPI), inference (Version
     // header + User-Agent below) and QuotaStore must present the same version, or
     // the catalog would offer models the inference fingerprint cannot use.
-    static let codexClientVersion = "0.159.0"
+    //
+    // [LOCAL-gpt6-new] 0.159.0 -> 0.177.3 (user approved). gpt-6.2-astra /
+    // gpt-6.2-sol declare `minimal_client_version` 0.166.0 and gpt-6.3-astra
+    // 0.177.0; Android 1.16 found 0.177.0 itself was not listed 6.3 and uses
+    // 0.177.3. A floor, so every model gated lower keeps clearing it. Not probed
+    // with a live account here.
+    static let codexClientVersion = "0.177.3"
 
     /// [T-codex-fast-mode] UserDefaults key for the Codex Fast Mode toggle.
     /// Read at request-build time (not cached at init) so flipping the "..."

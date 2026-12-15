@@ -28,6 +28,12 @@ enum ThinkingLevelCatalog {
         // the rule the id matched nothing ("gpt-5.6-terra" is not its prefix)
         // and the ceiling fell to `ruleTop ?? .xhigh`, hiding Max.
         ({ $0.hasPrefix("gpt-6.1-terra") || $0.hasPrefix("gpt-6-1-terra") }, .max),
+        // [LOCAL-gpt6-new] gpt-6.2-astra / gpt-6.2-sol / gpt-6.3-astra: low...max
+        // per the model pages. No earlier prefix matches them, so without these
+        // the ceiling fell to `ruleTop ?? .xhigh` and Max was hidden.
+        ({ $0.hasPrefix("gpt-6.2-astra") || $0.hasPrefix("gpt-6-2-astra")
+            || $0.hasPrefix("gpt-6.2-sol") || $0.hasPrefix("gpt-6-2-sol") }, .max),
+        ({ $0.hasPrefix("gpt-6.3-astra") || $0.hasPrefix("gpt-6-3-astra") }, .max),
         ({ $0.hasPrefix("gpt-5.6-sol") || $0.hasPrefix("gpt-5.6-terra") }, .max),
         ({ $0.hasPrefix("gpt-5.6-luna") }, .max),
         ({ $0.hasPrefix("gpt-5.5") }, .xhigh),

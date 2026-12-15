@@ -10,6 +10,7 @@
 //
 
 import SwiftUI
+import UIKit   // [LOCAL-runtime-jit] UIPasteboard
 
 @MainActor
 final class AOJITSettingsModel: ObservableObject {
@@ -286,4 +287,110 @@ struct AOJITSettingsSection: View {
             .padding(.horizontal, 6).padding(.vertical, 2)
             .background(Capsule().fill(color.opacity(0.12)))
     }
+}
+
+// MARK: - Runtime JIT [LOCAL-runtime-jit]
+
+/// Section under AOJIT in Rootfs Management: the runtime JIT switch, what this
+/// launch got, and the StikDebug script iOS 26 and later need.
+struct RuntimeJITSection: View {
+    @State private var enabled = ISHKernel.isRuntimeJITEnabled()
+    @State private var status = RuntimeJITSection.localizedStatus()
+    @State private var copied = false
+
+    var body: some View {
+        Section {
+            Toggle(isOn: Binding(get: { enabled }, set: { ISHKernel.setRuntimeJITEnabled($0); enabled = $0 })) {
+                Label("Runtime JIT", systemImage: "bolt.circle")
+            }
+            Text(verbatim: status)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+            Button {
+                UIPasteboard.general.string = Self.stikDebugScript
+                copied = true
+            } label: {
+                Label(copied ? LocalizedStringKey("Copied") : LocalizedStringKey("Copy StikDebug Script for Minis"),
+                      systemImage: "doc.on.doc")
+            }
+        } header: {
+            Text("Runtime JIT")
+        } footer: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Translates every program in the Shell Container to native code while it runs, not only the libraries AOJIT covers. Needs a build installed outside the App Store: TrollStore turns it on by itself; with a development certificate (free Apple ID, SideStore, Sideloadly), open Minis from a JIT enabler such as StikDebug or SideStore each time. On iOS 26 and later, use StikDebug with the Minis script. Otherwise AOJIT runs as before.")
+                Text("Takes effect the next time Minis is opened.")
+            }
+        }
+        .onAppear { status = RuntimeJITSection.localizedStatus() }
+    }
+
+    /// The status line in the app's language: the template and each reason are
+    /// keys of Localizable.xcstrings (an unknown reason shows as is).
+    static func localizedStatus() -> String {
+        let reason = { (s: String) in AppBundle.current.localizedString(forKey: s, value: s, table: nil) }
+        let launch = reason(ISHKernel.runtimeJITLaunchNote())
+        switch ISHKernel.runtimeJITRegionState() {
+        case 1:
+            return AppLocalized("On: \(reason(ISHKernel.runtimeJITExecNote()))")
+        case 0:
+            return AppLocalized("Off: \(reason(ISHKernel.runtimeJITExecNote())) (this launch: \(launch))")
+        default:
+            return AppLocalized("The Shell has not run yet (this launch: \(launch))")
+        }
+    }
+
+    static let stikDebugScript = #"""
+// Minis: StikDebug script for the runtime JIT on iOS 26 and later.
+// Handles the universal protocol (brk #0xf00d; x16 = 1 prepare x0/x1, x16 = 0 detach),
+// prepares each region in one call so StikDebug batches it, and passes any other
+// signal on to the app. It always detaches: after the handshake, on an error, or
+// when no handshake came within a minute (JIT switched off in Minis).
+(function () {
+  const cmd = send_command, hex = n => n.toString(16);
+  const le = n => hex(n).padStart(16, '0').match(/../g).reverse().join('');
+  const unle = h => parseInt(h.match(/../g).reverse().join(''), 16);
+  const t0 = Date.now();
+  let attached = false;
+  try {
+    cmd('vAttach;' + hex(get_pid()));
+    attached = true;
+    let resume = 'c';
+    while (Date.now() - t0 < 60000) {
+      const stop = cmd(resume);
+      resume = 'c';
+      if (!stop || stop[0] === 'W' || stop[0] === 'X') { attached = false; log('Minis exited: ' + stop); return; }
+      if (stop[0] !== 'T' && stop[0] !== 'S') continue;
+      const sig = stop.slice(1, 3);
+      if (stop[0] === 'S') { resume = 'C' + sig; continue; }
+      const tid = (/thread:([0-9a-f]+)/.exec(stop) || [])[1];
+      const reg = k => {
+        const f = stop.split(';').find(s => s.startsWith(k + ':'));
+        return unle(f ? f.slice(k.length + 1) : cmd('p' + k + (tid ? ';thread:' + tid + ';' : '')));
+      };
+      const pc = reg('20');
+      if (sig !== '05' || cmd('m' + hex(pc) + ',4') !== 'a0013ed4') {
+        resume = 'C' + sig;   // not ours: the app gets its signal
+        continue;
+      }
+      const set = (k, v) => {
+        if (cmd('P' + k + '=' + le(v) + (tid ? ';thread:' + tid + ';' : '')) !== 'OK') throw Error('register ' + k);
+      };
+      set('20', pc + 4);
+      const op = reg('10');
+      if (op === 0) break;
+      if (op === 1) {
+        const base = reg('00'), size = reg('01');
+        const ok = base && size && prepare_memory_region(base, size) === 'OK';
+        log('Minis: prepare ' + (size / 1048576) + ' MB ' + (ok ? 'ok' : 'failed'));
+        set('00', ok ? base : 0);
+      }
+    }
+  } catch (e) {
+    log('Minis: ' + e.message);
+  } finally {
+    if (attached) log('Minis: detach ' + cmd('D') + ' after ' + (Date.now() - t0) + ' ms');
+  }
+})();
+"""#
 }

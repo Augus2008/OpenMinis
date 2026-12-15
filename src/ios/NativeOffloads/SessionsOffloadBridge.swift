@@ -697,10 +697,11 @@ extension Optional {
 /// Pure argument rules of `minis-sessions-cli update`, kept free of app types
 /// so MinisTests/Standalone/SessionsCliUpdateTests.swift can compile them.
 enum SessionsUpdateRules {
-    /// The session icon keys: `ChatSession.category`, the 16 tiles of the
+    /// The session icon keys: `ChatSession.category`, the 21 tiles of the
     /// edit sheet (SessionEditSheet.categories). "" = the default icon.
     static let iconNames = [
-        "code", "writing", "research", "analysis", "creative", "chat",
+        "code", "bug", "review", "devops", "device", "agent",
+        "writing", "research", "analysis", "creative", "chat",
         "math", "translation", "health", "finance", "travel", "education",
         "design", "productivity", "support", "other",
     ]

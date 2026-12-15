@@ -86,7 +86,10 @@ enum SpeedTierSettings {
     /// plans); gpt-6.1-sol was on this list from DevDay coverage alone and is
     /// not offered. An account without the entitlement still gets a 200 and is
     /// served at Standard - the echoed service_tier cannot tell the two apart.
-    static let ultrafastModelPrefixes = ["gpt-6-astra"]
+    ///
+    /// [LOCAL-gpt6-new] + GPT-6.2 Sol, whose model page prices Ultrafast.
+    /// GPT-6.3 Astra is not added: the docs say it does not support Ultrafast.
+    static let ultrafastModelPrefixes = ["gpt-6-astra", "gpt-6.2-sol", "gpt-6-2-sol"]
 
     /// [T-codex-ultrafast-echo] Lowercased ids whose Codex catalogue entry
     /// declares an "ultrafast" tier, written by every successful discovery

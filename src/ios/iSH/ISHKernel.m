@@ -17,6 +17,14 @@
 int jit_control(const char *cmd, size_t len);
 size_t jit_describe(char *buf, size_t size);
 static NSString *const AOJITEnabledDefaultsKey = @"aojitEnabled";
+// [LOCAL-runtime-jit] Runtime JIT entry points (libish built -Djit_emit=true,
+// deps/ish asbestos/guest-arm64/jit.h).
+bool jit_prepare_debugger_region(void);
+const char *jit_prepare_note(void);
+int jit_code_region_state(void);
+const char *jit_exec_note(void);
+int csops(pid_t pid, unsigned int ops, void *useraddr, size_t usersize);
+static NSString *const RuntimeJITEnabledDefaultsKey = @"runtimeJITEnabled";
 // [GH#175] For sizeof(sockaddr_un.sun_path) — the Darwin HOST limit that
 // iSH's unchecked sprintf in fs/sock.c writes into. Safe to include here:
 // this file does not pull in ish/fs/sock.h, so there is no clash with iSH's
@@ -46,6 +54,7 @@ static NSString *const AOJITEnabledDefaultsKey = @"aojitEnabled";
 #include <sys/syslimits.h> // PATH_MAX
 #include <signal.h>
 #include <setjmp.h>
+#include <sys/sysctl.h>   // [LOCAL-runtime-jit] kinfo_proc: is a debugger tracing us
 #include <unistd.h>     // usleep
 #import <mach/mach.h>   // task_info / TASK_VM_INFO (phys_footprint)
 
@@ -1377,6 +1386,99 @@ const int ISHKernelBootDisabledByDiagnostics = -95;   // -EOPNOTSUPP
     return disabled;
 }
 // END ShellRuntimeSwitch
+
+#pragma mark - Runtime JIT [LOCAL-runtime-jit]
+
+// What this launch decided, for the settings screen. Written once by the
+// constructor below, before main().
+static const char *g_runtimeJITLaunch = "off in Settings";
+
+static bool minis_jit_traced(void) {
+    struct kinfo_proc info;
+    size_t size = sizeof(info);
+    int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()};
+    memset(&info, 0, sizeof(info));
+    if (sysctl(mib, 4, &info, &size, NULL, 0) != 0)
+        return false;
+    return (info.kp_proc.p_flag & 0x00000800) != 0;   // P_TRACED
+}
+
+static bool minis_jit_cs_debugged(void) {
+    uint32_t flags = 0;
+    return csops(getpid(), 0 /* CS_OPS_STATUS */, &flags, sizeof(flags)) == 0 && (flags & 0x10000000u);
+}
+
+// Runs before main(): the code region must be prepared before other runtimes
+// start sending signals, and libish reads ISH_JIT_EMIT once, at the first
+// guest block. Off unless the user turned the setting on, so a normal launch
+// is exactly the AOT-only one.
+__attribute__((constructor)) static void minis_runtime_jit_launch(void) {
+#if TARGET_OS_OSX
+    g_runtimeJITLaunch = "not used on macOS";
+#else
+    CFPropertyListRef v = CFPreferencesCopyAppValue(CFSTR("runtimeJITEnabled"), kCFPreferencesCurrentApplication);
+    bool on = v && CFGetTypeID(v) == CFBooleanGetTypeID() && CFBooleanGetValue((CFBooleanRef) v);
+    if (v)
+        CFRelease(v);
+    if (!on) {
+        g_runtimeJITLaunch = "off in Settings";
+        return;
+    }
+    if (__builtin_available(iOS 26.0, *)) {
+        // TXM (A15 and later): a region the app maps itself is killed on its
+        // first run, so with a debugger only a region it prepared is used.
+        if (minis_jit_traced()) {
+            if (jit_prepare_debugger_region()) {
+                setenv("ISH_JIT_EMIT", "1", 1);
+                g_runtimeJITLaunch = "the JIT enabler prepared the code region (iOS 26 protocol)";
+            } else {
+                g_runtimeJITLaunch = jit_prepare_note();
+            }
+            return;
+        }
+        if (minis_jit_cs_debugged()) {
+            g_runtimeJITLaunch = "a debugger attached but did not stay to prepare memory (iOS 26 and later need the Minis script)";
+            return;
+        }
+    }
+    // Without a debugger only the dynamic-codesigning entitlement allows it;
+    // before iOS 26 a debugger attached at launch (CS_DEBUGGED) does too.
+    // libish checks which (jit_exec_permitted()) and maps nothing otherwise.
+    setenv("ISH_JIT_EMIT", "1", 1);
+    g_runtimeJITLaunch = "requested";
+#endif
+}
+
++ (BOOL)isRuntimeJITEnabled {
+    return [NSUserDefaults.standardUserDefaults boolForKey:RuntimeJITEnabledDefaultsKey];
+}
+
++ (void)setRuntimeJITEnabled:(BOOL)enabled {
+    [NSUserDefaults.standardUserDefaults setBool:enabled forKey:RuntimeJITEnabledDefaultsKey];
+}
+
++ (NSInteger)runtimeJITRegionState {
+    return jit_code_region_state();
+}
+
++ (NSString *)runtimeJITExecNote {
+    const char *note = jit_exec_note();
+    return note ? @(note) : @"";
+}
+
++ (NSString *)runtimeJITLaunchNote {
+    return g_runtimeJITLaunch ? @(g_runtimeJITLaunch) : @"";
+}
+
++ (NSString *)runtimeJITStatus {
+    int state = jit_code_region_state();
+    NSString *launch = @(g_runtimeJITLaunch ?: "");
+    if (state == 1)
+        return [NSString stringWithFormat:@"On: %s", jit_exec_note()];
+    if (state == 0)
+        return [NSString stringWithFormat:@"Off: %s (this launch: %@)", jit_exec_note(), launch];
+    return [NSString stringWithFormat:@"The Shell has not run yet (this launch: %@)", launch];
+}
 
 #pragma mark - AOJIT [T-ios-aojit]
 

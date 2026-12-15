@@ -1278,7 +1278,7 @@ extension ConfigRegistry {
         r.register(fontScaleField(
             path: "appearance.appFontSize",
             displayName: "App font size",
-            description: "Global UI font scale (xSmall / small / default / medium / large / extraLarge).",
+            description: "Global UI font scale (xxSmall / xSmall / small / default / medium / large / extraLarge).",
             keyPath: \.appBaseScale,
             risk: .normal
         ))
@@ -1497,7 +1497,7 @@ extension ConfigRegistry {
     /// Decoupled from `label` (which is user-visible and may localise).
     /// [T-config-readable] Token → label key.
     private static let fontScaleLabels: [String: String] = [
-        "xSmall": "Extra small", "small": "Small", "default": "Default",
+        "xxSmall": "XXS", "xSmall": "Extra small", "small": "Small", "default": "Default",
         "medium": "Medium", "large": "Large", "extraLarge": "Extra large",
     ]
 
@@ -1531,6 +1531,7 @@ extension ConfigRegistry {
 
     private static func fontScaleToken(_ level: FontScaleLevel) -> String {
         switch level {
+        case .xxSmall:    return "xxSmall"
         case .xSmall:     return "xSmall"
         case .small:      return "small"
         case .default:    return "default"
@@ -1542,6 +1543,7 @@ extension ConfigRegistry {
 
     private static func fontScaleFromToken(_ token: String) -> FontScaleLevel? {
         switch token {
+        case "xxSmall":    return .xxSmall
         case "xSmall":     return .xSmall
         case "small":      return .small
         case "default":    return .default

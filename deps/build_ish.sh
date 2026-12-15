@@ -248,6 +248,11 @@ build_ish() {
     if [ ! -f "$BUILD_DIR/build.ninja" ]; then
         log_info "Configuring meson build..."
 
+        # [LOCAL-runtime-jit] -Djit_emit=true: the runtime JIT is compiled in,
+        # but jit_exec_permitted() maps a code region only when the app sets
+        # ISH_JIT_EMIT=1 and iOS allows it (prepared by a debugger on iOS 26+,
+        # dynamic-codesigning, or CS_DEBUGGED); otherwise the run is AOT-only
+        # exactly as below.
         # [T-ios-aojit] -Djit=true -Djit_emit=false: the AOT-only runtime. It
         # never maps executable memory (no JIT entitlement needed); it only
         # installs translations from AOT images linked into the app
@@ -263,7 +268,7 @@ build_ish() {
             -Dengine=asbestos \
             -Dguest_arch=arm64 \
             -Djit=true \
-            -Djit_emit=false
+            -Djit_emit=true
     else
         # Reconfigure both options: an existing build-ios/ from before
         # b_ndebug was introduced would otherwise keep asserts enabled.
@@ -272,7 +277,7 @@ build_ish() {
             --buildtype="$MESON_BUILDTYPE" \
             -Db_ndebug="$MESON_NDEBUG" \
             -Djit=true \
-            -Djit_emit=false
+            -Djit_emit=true
     fi
 
     # Build libraries

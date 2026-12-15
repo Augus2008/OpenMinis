@@ -8,7 +8,7 @@
 // cannot drift apart silently. Checks:
 //   [1] validation order and error codes (invalid_arguments / invalid_icon),
 //       icon keys accepted trimmed and case-insensitively
-//   [2] the 16 icon keys equal the edit sheet's categories
+//   [2] the 21 icon keys equal the edit sheet's categories
 //   [3] group matching: exact, case-sensitive, trimmed; duplicates resolved
 //       by newest member activity, then members over empty, then oldest
 //   [4] changed: only fields whose value differs, in title/group/icon order
@@ -70,7 +70,10 @@ check("empty title wins over bad icon (order)", code(.init(title: "", icon: "x")
 check("titles are trimmed", R.normalizedTitle("  New  ") == "New")
 
 print("\n▶️  2. icon keys")
-check("16 icon keys", R.iconNames.count == 16 && Set(R.iconNames).count == 16)
+check("21 icon keys", R.iconNames.count == 21 && Set(R.iconNames).count == 21)
+check("classic icon keys accepted", ["bug", "review", "devops", "device", "agent"].allSatisfy {
+    code(.init(icon: $0)) == nil && R.normalizedIcon(" " + $0.uppercased() + " ") == $0
+})
 check("same keys and order as SessionEditSheet", R.iconNames == SHEET_KEYS)
 
 print("\n▶️  3. group matching")
@@ -118,7 +121,7 @@ func run(_ exe: String, _ args: [String]) -> Int32 {
     let p = Process(); p.executableURL = URL(fileURLWithPath: exe); p.arguments = args
     try? p.run(); p.waitUntilExit(); return p.terminationStatus
 }
-guard sheetKeys.count == 16 else { print("❌ could not read 16 category keys from SessionEditSheet (got \(sheetKeys.count))"); exit(1) }
+guard sheetKeys.count == 21 else { print("❌ could not read 21 category keys from SessionEditSheet (got \(sheetKeys.count))"); exit(1) }
 let rc = run("/usr/bin/xcrun", ["swiftc", "-target", "arm64-apple-macos15", "-o", bin] + files.map { dir.appendingPathComponent($0.0).path })
 guard rc == 0 else { print("❌ compile failed"); exit(1) }
 exit(run(bin, []))

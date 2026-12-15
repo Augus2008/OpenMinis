@@ -57,6 +57,23 @@ extern const int ISHKernelBootDisabledByDiagnostics;
 /// abi, each image (ok / rejected) and blocks / AOT hits per module.
 + (NSString *)aojitStatusReport;
 
+/// [LOCAL-runtime-jit] Runtime JIT: translate every program in the Shell at run
+/// time, not only the modules with an AOT image. Off by default; read at
+/// launch, so a change applies the next time Minis is opened. iOS allows it
+/// only with the dynamic-codesigning entitlement (TrollStore) or a JIT enabler
+/// (StikDebug, SideStore) on a development-signed build; on iOS 26 and later
+/// the enabler must run the Minis script. Otherwise AOJIT runs as before.
++ (BOOL)isRuntimeJITEnabled;
++ (void)setRuntimeJITEnabled:(BOOL)enabled;
+/// What this launch got: "On: <why>", "Off: <why>", or not started yet.
++ (NSString *)runtimeJITStatus;
+/// The parts of runtimeJITStatus, for a localized display: -1 not started,
+/// 0 no code region, 1 translating; the runtime's reason; this launch's reason
+/// (English keys of Localizable.xcstrings).
++ (NSInteger)runtimeJITRegionState;
++ (NSString *)runtimeJITExecNote;
++ (NSString *)runtimeJITLaunchNote;
+
 /// Execute a command (starts interactive shell)
 /// @param command Command and arguments array, e.g. @[@"/bin/sh", @"-l"]
 /// @return 0 on success, negative error code on failure

@@ -23,6 +23,11 @@ import SwiftUI
 func sessionCategoryIcon(for category: String?) -> (systemName: String, color: Color) {
     switch category {
     case "code":         return ("terminal.fill", .orange)
+    case "bug":          return ("ladybug.fill", .red)
+    case "review":       return ("checkmark.seal.fill", .green)
+    case "devops":       return ("server.rack", .teal)
+    case "device":       return ("iphone", .cyan)
+    case "agent":        return ("point.3.filled.connected.trianglepath.dotted", .indigo)
     case "writing":      return ("doc.text.fill", .blue)
     case "research":     return ("globe.americas.fill", .teal)
     case "analysis":     return ("chart.pie.fill", .indigo)
@@ -487,89 +492,81 @@ struct SessionRow: View, Equatable {
                 .animation(reduceMotion ? .easeInOut(duration: 0.15) : .spring(response: 0.3, dampingFraction: 0.7),
                            value: showsUnreadDot)
 
-            // Title + subtitle. For locked sessions both lines are blurred
-            // so neither the conversation topic nor the last message reads
-            // as plain text in the list. The avatar and trailing lock-icon
-            // overlay sit outside this VStack so they stay crisp.
+            // Keep the date on the title baseline instead of reserving a
+            // trailing column across both lines. Only the text is blurred for
+            // locked sessions; the date and status indicator stay crisp.
             VStack(alignment: .leading, spacing: 4) {
-                highlightedText(
-                    session.title ?? "New Chat",
-                    font: .system(size: fontSettings.scaledApp(16), weight: isReadMirror ? .regular : .semibold),
-                    color: isReadMirror ? Color(UIColor.secondaryLabel) : Color(UIColor.label)
-                )
-                .lineLimit(1)
-
-                if let snippet = matchSnippet, !snippet.isEmpty {
-                    // During active search, prefer the body-match snippet over
-                    // the generic lastMessage preview so the user can see WHY
-                    // this session matched. Mirrors Android SessionListScreen
-                    // 545d585. The snippet itself is also highlighted so the
-                    // keyword stands out inside the ~100-char window.
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
                     highlightedText(
-                        snippet,
-                        font: .system(size: fontSettings.scaledApp(14)),
-                        color: Color(UIColor.secondaryLabel)
+                        session.title ?? "New Chat",
+                        font: .system(size: fontSettings.scaledApp(16), weight: isReadMirror ? .regular : .semibold),
+                        color: isReadMirror ? Color(UIColor.secondaryLabel) : Color(UIColor.label)
                     )
-                    .lineLimit(2)
-                } else {
-                    // [FIX-261026-10] An Unread mirror row's source tag sits
-                    // before the last message, the two sharing the line, so
-                    // the title above keeps the whole first line. (The
-                    // section is off while searching: no tag by a snippet.)
-                    TitleTagLayout(spacing: 6, minWidths: [UnreadSourceLabel.minWidth, fontSettings.scaledApp(14) * 3]) {
-                        if let unreadSource, let label = UnreadSourceLabel(source: unreadSource) {
-                            label
-                        }
-                        highlightedText(
-                            session.lastMessage ?? "No messages yet",
-                            font: .system(size: fontSettings.scaledApp(14)),
-                            color: Color(UIColor.secondaryLabel)
-                        )
-                        .lineLimit(1)
-                    }
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .modifier(LockedRowEffect(isLocked: isVisuallyLocked))
+                    .opacity(isReadMirror ? 0.8 : 1)
+                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: isReadMirror)
+
+                    // Date
+                    Text(relativeDate(session.updatedAt))
+                        .font(.system(size: fontSettings.scaledApp(13)))
+                        .foregroundStyle(Color(UIColor.tertiaryLabel))
+                        // [FIX-261026-07] The title and tag give way first.
+                        .fixedSize()
                 }
-            }
-            // Blur the locked content. Compared to the earlier hard
-            // `.clipped()` rectangle, the rounded-rectangle clip + a
-            // gentler radius + a soft horizontal fade at the trailing
-            // edge let the obfuscated text dissolve into the row
-            // background instead of presenting a crisp blurred block.
-            //
-            // [T-ios16-title-color] The modifier chain (blur+clipShape+mask)
-            // is only applied while the session is actually locked. iOS 16's
-            // SwiftUI renderer drains color saturation through a stack of
-            // even-no-op effect modifiers (mask{Rectangle()} included), which
-            // showed up as the session title rendering pale grey on iOS 16
-            // while iOS 17+ kept it crisp black. Gating the whole effect
-            // chain on the lock flag is the cheapest universal fix.
-            .modifier(LockedRowEffect(isLocked: isVisuallyLocked))
-            .opacity(isReadMirror ? 0.8 : 1)
-            .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: isReadMirror)
 
-            Spacer(minLength: 1)
+                HStack(spacing: 8) {
+                    Group {
+                        if let snippet = matchSnippet, !snippet.isEmpty {
+                            // During active search, prefer the body-match snippet over
+                            // the generic lastMessage preview so the user can see WHY
+                            // this session matched. Mirrors Android SessionListScreen
+                            // 545d585. The snippet itself is also highlighted so the
+                            // keyword stands out inside the ~100-char window.
+                            highlightedText(
+                                snippet,
+                                font: .system(size: fontSettings.scaledApp(14)),
+                                color: Color(UIColor.secondaryLabel)
+                            )
+                            .lineLimit(2)
+                        } else {
+                            // [FIX-261026-10] An Unread mirror row's source tag sits
+                            // before the last message. The tag stays off while searching.
+                            TitleTagLayout(spacing: 6, minWidths: [UnreadSourceLabel.minWidth, fontSettings.scaledApp(14) * 3]) {
+                                if let unreadSource, let label = UnreadSourceLabel(source: unreadSource) {
+                                    label
+                                }
+                                highlightedText(
+                                    session.lastMessage ?? "No messages yet",
+                                    font: .system(size: fontSettings.scaledApp(14)),
+                                    color: Color(UIColor.secondaryLabel)
+                                )
+                                .lineLimit(1)
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .modifier(LockedRowEffect(isLocked: isVisuallyLocked))
+                    .opacity(isReadMirror ? 0.8 : 1)
+                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: isReadMirror)
 
-            VStack(alignment: .trailing, spacing: 4) {
-                // Date
-                Text(relativeDate(session.updatedAt))
-                    .font(.system(size: fontSettings.scaledApp(13)))
-                    .foregroundStyle(Color(UIColor.tertiaryLabel))
-                    // [FIX-261026-07] The title and tag give way first.
-                    .fixedSize()
-                if isVisuallyLocked {
-                    Image(systemName: "lock.fill")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Color(UIColor.tertiaryLabel))
-                } else if session.isPinned {
-                    Image(systemName: "pin.fill")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Color(UIColor.tertiaryLabel))
-                } else if session.isAutoFiled {
-                    // [FEAT-261104-01] Put in its group by auto-grouping; the
-                    // row menu says so and offers Remove from Group.
-                    Image(systemName: "bolt.fill")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Color(UIColor.tertiaryLabel))
-                        .accessibilityLabel(Text("Added by Auto-Grouping"))
+                    if isVisuallyLocked {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 10))
+                            .foregroundStyle(Color(UIColor.tertiaryLabel))
+                    } else if session.isPinned {
+                        Image(systemName: "pin.fill")
+                            .font(.system(size: 10))
+                            .foregroundStyle(Color(UIColor.tertiaryLabel))
+                    } else if session.isAutoFiled {
+                        // [FEAT-261104-01] Put in its group by auto-grouping; the
+                        // row menu says so and offers Remove from Group.
+                        Image(systemName: "bolt.fill")
+                            .font(.system(size: 10))
+                            .foregroundStyle(Color(UIColor.tertiaryLabel))
+                            .accessibilityLabel(Text("Added by Auto-Grouping"))
+                    }
                 }
             }
         }

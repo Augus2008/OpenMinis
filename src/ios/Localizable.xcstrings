@@ -1,6 +1,91 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "All Icons" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部图标"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部圖示"
+          }
+        }
+      }
+    },
+    "Bug" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缺陷"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錯誤"
+          }
+        }
+      }
+    },
+    "Review" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "审查"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "審查"
+          }
+        }
+      }
+    },
+    "DevOps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运维"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "維運"
+          }
+        }
+      }
+    },
+    "Device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置"
+          }
+        }
+      }
+    },
     "" : {
 
     },
@@ -45162,6 +45247,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "複製來源 URL"
+          }
+        }
+      }
+    },
+    "Copy StikDebug Script for Minis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制 Minis 的 StikDebug 脚本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製 Minis 的 StikDebug 腳本"
           }
         }
       }
@@ -106990,6 +107092,23 @@
         }
       }
     },
+    "Off: %@ (this launch: %@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未开启：%1$@（本次启动：%2$@）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未開啟：%1$@（本次啟動：%2$@）"
+          }
+        }
+      }
+    },
     "Off: runs use the reasoning level of the Model Group above, or of the conversation that delegated when the model is Auto." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -108411,6 +108530,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "逾時將自動：%@"
+          }
+        }
+      }
+    },
+    "On: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已开启：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已開啟：%@"
           }
         }
       }
@@ -139288,6 +139424,23 @@
         }
       }
     },
+    "Runtime JIT" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行时 JIT"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "執行時 JIT"
+          }
+        }
+      }
+    },
     "SHA-256 fingerprint" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -161466,6 +161619,23 @@
         }
       }
     },
+    "Takes effect the next time Minis is opened." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下次打开 Minis 时生效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下次打開 Minis 時生效。"
+          }
+        }
+      }
+    },
     "Takes effect when Global Auto-Grouping is on." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -164517,6 +164687,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法清理 Shell 容器的暫存檔案，請稍後重試。"
+          }
+        }
+      }
+    },
+    "The Shell has not run yet (this launch: %@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell 尚未运行（本次启动：%@）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell 尚未執行（本次啟動：%@）"
           }
         }
       }
@@ -182036,6 +182223,23 @@
         }
       }
     },
+    "Translates every program in the Shell Container to native code while it runs, not only the libraries AOJIT covers. Needs a build installed outside the App Store: TrollStore turns it on by itself; with a development certificate (free Apple ID, SideStore, Sideloadly), open Minis from a JIT enabler such as StikDebug or SideStore each time. On iOS 26 and later, use StikDebug with the Minis script. Otherwise AOJIT runs as before." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在运行时把 Shell 容器里的所有程序翻译成原生代码，而不只是 AOJIT 覆盖的那些库。需要 App Store 以外安装的版本：巨魔（TrollStore）会自动开启；使用开发证书（免费 Apple ID、SideStore、Sideloadly）时，每次都要通过 StikDebug 或 SideStore 等 JIT 工具打开 Minis。iOS 26 及以上请用 StikDebug 搭配 Minis 脚本。否则照常使用 AOJIT。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在執行時把 Shell 容器裡的所有程式翻譯成原生程式碼，而不只是 AOJIT 涵蓋的那些函式庫。需要 App Store 以外安裝的版本：巨魔（TrollStore）會自動開啟；使用開發證書（免費 Apple ID、SideStore、Sideloadly）時，每次都要透過 StikDebug 或 SideStore 等 JIT 工具打開 Minis。iOS 26 以上請用 StikDebug 搭配 Minis 腳本。否則照常使用 AOJIT。"
+          }
+        }
+      }
+    },
     "Trigger" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -199279,6 +199483,40 @@
         }
       }
     },
+    "a build without the runtime JIT" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本不含运行时 JIT"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本不含執行時 JIT"
+          }
+        }
+      }
+    },
+    "a debugger attached but did not stay to prepare memory (iOS 26 and later need the Minis script)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调试器已连接，但没有留下来准备内存（iOS 26 及以上需要 Minis 脚本）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "除錯器已連接，但沒有留下來準備記憶體（iOS 26 以上需要 Minis 腳本）"
+          }
+        }
+      }
+    },
     "about %d hr left" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -200295,6 +200533,40 @@
         }
       }
     },
+    "debugger attached (CS_DEBUGGED)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已连接调试器（CS_DEBUGGED）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已連接除錯器（CS_DEBUGGED）"
+          }
+        }
+      }
+    },
+    "debugger attached, code region prepared at launch (iOS 26 protocol)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已连接调试器，启动时已准备代码区（iOS 26 协议）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已連接除錯器，啟動時已準備程式碼區（iOS 26 協定）"
+          }
+        }
+      }
+    },
     "detected %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -200350,6 +200622,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@偵測"
+          }
+        }
+      }
+    },
+    "dynamic-codesigning entitlement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dynamic-codesigning 权限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dynamic-codesigning 權限"
           }
         }
       }
@@ -202853,6 +203142,23 @@
         }
       }
     },
+    "macOS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        }
+      }
+    },
     "macOS does not let Minis write to this folder." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -203049,6 +203355,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "node、npm 與 npx：JavaScript 腳本與基於 Node 的命令列工具。"
+          }
+        }
+      }
+    },
+    "not permitted: no dynamic-codesigning and no debugger attached at launch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不允许：没有 dynamic-codesigning 权限，启动时也未连接调试器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不允許：沒有 dynamic-codesigning 權限，啟動時也未連接除錯器"
+          }
+        }
+      }
+    },
+    "not requested by the app (ISH_JIT_EMIT)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 未请求（ISH_JIT_EMIT）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 未請求（ISH_JIT_EMIT）"
+          }
+        }
+      }
+    },
+    "not tried" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未尝试"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未嘗試"
+          }
+        }
+      }
+    },
+    "not used on macOS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 上不使用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 上不使用"
           }
         }
       }
@@ -203261,6 +203635,23 @@
         }
       }
     },
+    "off in Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置中已关闭"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定中已關閉"
+          }
+        }
+      }
+    },
     "option" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -203469,6 +203860,40 @@
         }
       }
     },
+    "permitted, but mapping the code region failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已允许，但映射代码区失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已允許，但映射程式碼區失敗"
+          }
+        }
+      }
+    },
+    "prepared by the debugger" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已由调试器准备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已由除錯器準備"
+          }
+        }
+      }
+    },
     "primary is now %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -203583,6 +204008,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "python3 與 pip：Python 腳本、python3 -c 單行命令與 pip 命令。"
+          }
+        }
+      }
+    },
+    "requested" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已请求"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已請求"
           }
         }
       }
@@ -204261,6 +204703,74 @@
         }
       }
     },
+    "the JIT enabler did not prepare the code region (no script for the iOS 26 protocol)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT 工具没有准备代码区（缺少 iOS 26 协议脚本）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT 工具沒有準備程式碼區（缺少 iOS 26 協定腳本）"
+          }
+        }
+      }
+    },
+    "the code region could not be made executable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将代码区设为可执行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法將程式碼區設為可執行"
+          }
+        }
+      }
+    },
+    "the code region could not be allocated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法分配代码区"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法配置程式碼區"
+          }
+        }
+      }
+    },
+    "the JIT enabler prepared the code region (iOS 26 protocol)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT 工具已准备代码区（iOS 26 协议）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT 工具已準備程式碼區（iOS 26 協定）"
+          }
+        }
+      }
+    },
     "the next voice model" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -204316,6 +204826,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下一個語音模型"
+          }
+        }
+      }
+    },
+    "the prepared region did not run the test code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已准备的代码区未能运行测试代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已準備的程式碼區未能執行測試程式碼"
+          }
+        }
+      }
+    },
+    "the writable view of the prepared region could not be made" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法为已准备的代码区创建可写映射"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法為已準備的程式碼區建立可寫入映射"
           }
         }
       }

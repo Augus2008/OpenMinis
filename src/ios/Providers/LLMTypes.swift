@@ -410,6 +410,79 @@ struct LLMModel: Equatable, Hashable, Identifiable, Sendable, Codable {
         supportsReasoning: true
     )
 
+    // BEGIN GPT6NewModels
+    /// [LOCAL-gpt6-new] Models the 1.16 source did not list. Codex (ChatGPT
+    /// sign-in) entries use the Codex catalogue windows (272K / 500K, the
+    /// values Android 1.16 carries); API-key entries use the model pages'
+    /// 1,050,000 (developers.openai.com/api/docs/models, 2026-12).
+    /// `supportsReasoning` is explicit: none of these ids is in the bundled
+    /// models-dev-api.json, so nothing else would set it.
+    static let gpt63Astra = LLMModel(
+        id: "gpt-6.3-astra",
+        displayName: "GPT-6.3 Astra",
+        provider: "OpenAI",
+        contextWindow: 272_000,
+        maxOutputTokens: 128_000,
+        supportsReasoning: true
+    )
+
+    static let gpt62Astra = LLMModel(
+        id: "gpt-6.2-astra",
+        displayName: "GPT-6.2 Astra",
+        provider: "OpenAI",
+        contextWindow: 272_000,
+        maxOutputTokens: 128_000,
+        supportsReasoning: true
+    )
+
+    static let gpt62Sol = LLMModel(
+        id: "gpt-6.2-sol",
+        displayName: "GPT-6.2 Sol",
+        provider: "OpenAI",
+        contextWindow: 500_000,
+        maxOutputTokens: 128_000,
+        supportsReasoning: true
+    )
+
+    static let apiGPT63Astra = LLMModel(
+        id: "gpt-6.3-astra",
+        displayName: "GPT-6.3 Astra",
+        provider: "OpenAI",
+        contextWindow: 1_050_000,
+        maxOutputTokens: 128_000,
+        supportsReasoning: true
+    )
+
+    static let apiGPT62Sol = LLMModel(
+        id: "gpt-6.2-sol",
+        displayName: "GPT-6.2 Sol",
+        provider: "OpenAI",
+        contextWindow: 1_050_000,
+        maxOutputTokens: 128_000,
+        supportsReasoning: true
+    )
+
+    static let apiGPT61Terra = LLMModel(
+        id: "gpt-6.1-terra",
+        displayName: "GPT-6.1 Terra",
+        provider: "OpenAI",
+        contextWindow: 1_050_000,
+        maxOutputTokens: 128_000,
+        supportsReasoning: true
+    )
+
+    /// True for the ids added above (dot or dash spelling, optional
+    /// "vendor/" prefix). Every rule this change adds is gated on it, so
+    /// models the source already knew keep their exact behaviour.
+    static func isNewGPT6Model(_ modelId: String) -> Bool {
+        let lid = modelId.lowercased()
+        let bare = lid.split(separator: "/").last.map(String.init) ?? lid
+        let n = bare.replacingOccurrences(of: ".", with: "-")
+        return ["gpt-6-3-astra", "gpt-6-2-astra", "gpt-6-2-sol", "gpt-6-1-terra"]
+            .contains { n.hasPrefix($0) }
+    }
+    // END GPT6NewModels
+
     static let gpt56Sol = LLMModel(
         id: "gpt-5.6-sol",
         displayName: "GPT-5.6 Sol",
@@ -637,6 +710,7 @@ struct LLMModel: Equatable, Hashable, Identifiable, Sendable, Codable {
     }
 
     static let allOpenAI: [LLMModel] = [
+        .apiGPT63Astra, .apiGPT62Sol, .apiGPT61Terra,
         .gpt54, .gpt52, .gpt5, .gpt41,
         .gpt4o, .gpt4oMini,
         .o3, .o4Mini,
@@ -674,7 +748,8 @@ struct LLMModel: Equatable, Hashable, Identifiable, Sendable, Codable {
     /// against a live token here either: on a Free plan it is expected to show
     /// the tier-gated symptom above.
     static let allOpenAICodexOAuth: [LLMModel] = [
-        .gpt6Astra, .gpt61Sol, .gpt6Sol, .gpt6Luna,
+        .gpt6Astra, .gpt63Astra, .gpt62Astra, .gpt62Sol,
+        .gpt61Sol, .gpt6Sol, .gpt6Luna,
         .gpt56Sol, .gpt56Terra, .gpt56Luna,
         .gpt55, .gpt54, .gpt54Mini,
         // gptImage2 is kept: it is an image endpoint, not a Codex chat model,
@@ -928,6 +1003,9 @@ struct LLMModel: Equatable, Hashable, Identifiable, Sendable, Codable {
             return 1_000_000
         }
         // OpenAI
+        // [LOCAL-gpt6-new] New GPT-6 ids discovered without catalogue data:
+        // 1.05M per the model pages, instead of the 128K default.
+        if LLMModel.isNewGPT6Model(lid) { return 1_050_000 }
         if lid.contains("gpt-3.5") { return 16_000 }
         if lid.contains("gpt-4o") || lid.contains("gpt-4-turbo") { return 128_000 }
         if lid.contains("gpt-5") { return 400_000 }
